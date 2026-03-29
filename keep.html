@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Aesthetic Organizer | Deshbanaaa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Light Theme (default) */
+        body.light {
+            --bg-gradient-start: #fef9e8;
+            --bg-gradient-end: #fff4e6;
+            --card-bg: rgba(255, 250, 240, 0.85);
+            --text-primary: #2c221b;
+            --text-secondary: #7f6b5a;
+            --accent-gold: #d4af37;
+            --accent-soft: #f0e2c5;
+            --border-light: rgba(212, 175, 55, 0.3);
+            --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 35px rgba(0, 0, 0, 0.12);
+            --btn-bg: #f3e5c9;
+            --btn-hover: #e6d5b3;
+            --input-bg: #ffffff;
+            --danger: #c27a7a;
+            --danger-hover: #b16565;
+        }
+
+        /* Dark Theme */
+        body.dark {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-end: #16213e;
+            --card-bg: rgba(30, 30, 46, 0.85);
+            --text-primary: #edeef7;
+            --text-secondary: #a8b2d1;
+            --accent-gold: #f2c94c;
+            --accent-soft: #2a2a3b;
+            --border-light: rgba(242, 201, 76, 0.3);
+            --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 20px 35px rgba(0, 0, 0, 0.5);
+            --btn-bg: #2d2d44;
+            --btn-hover: #3a3a55;
+            --input-bg: #25253a;
+            --danger: #b95c5c;
+            --danger-hover: #a14747;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: var(--text-primary);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Container utama */
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            border-radius: 2rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+        .title h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent-gold), #e6b422);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .designer {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+        .theme-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        .theme-btn {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            width: 48px;
+            height: 48px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+            color: var(--accent-gold);
+        }
+        .theme-btn:hover {
+            transform: scale(1.05);
+            background: var(--btn-hover);
+        }
+
+        /* Menu kartu utama (3 kotak) */
+        .menu-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-gold);
+        }
+        .feature-icon {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Panel halaman (Tugas, Tanggal, Sekolah) */
+        .detail-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 1rem;
+        }
+        .panel-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        .back-btn {
+            background: var(--btn-bg);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .back-btn:hover {
+            background: var(--btn-hover);
+            transform: scale(0.97);
+        }
+
+        /* Form input */
+        .add-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            background: var(--accent-soft);
+            padding: 1rem;
+            border-radius: 1.5rem;
+        }
+        .add-form input, .add-form select {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border-light);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            outline: none;
+        }
+        .add-form button {
+            background: var(--accent-gold);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #1e1a14;
+            transition: 0.2s;
+        }
+        .add-form button:hover {
+            filter: brightness(0.92);
+            transform: scale(0.96);
+        }
+
+        /* List item */
+        .list-item {
+            background: var(--input-bg);
+            margin-bottom: 0.8rem;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border-left: 5px solid var(--accent-gold);
+            transition: all 0.2s;
+        }
+        .item-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--accent-gold);
+        }
+        .task-text {
+            font-size: 1rem;
+            word-break: break-word;
+        }
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .date-badge {
+            background: var(--accent-gold);
+            color: #1e1a14;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .subject-badge {
+            background: var(--accent-gold);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e1a14;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--danger);
+            transition: 0.2s;
+            padding: 0 0.5rem;
+        }
+        .delete-btn:hover {
+            color: var(--danger-hover);
+            transform: scale(1.1);
+        }
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Animasi overlay tema */
+        .theme-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+            animation: fadeOutBg 0.6s forwards;
+        }
+        .sun-animation {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 20px gold);
+            animation: sunBurst 0.7s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+        }
+        .moon-animation {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 15px #c9d1ff);
+            animation: moonSuck 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+        @keyframes sunBurst {
+            0% { transform: scale(0.2); opacity: 0; }
+            30% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 40px #ffaa33; }
+            100% { transform: scale(4); opacity: 0; filter: blur(8px); }
+        }
+        @keyframes moonSuck {
+            0% { transform: scale(1.5) rotate(0deg); opacity: 1; filter: blur(0);}
+            50% { transform: scale(0.6) rotate(180deg); opacity: 0.9; filter: blur(6px);}
+            100% { transform: scale(0.1) rotate(360deg); opacity: 0; filter: blur(12px);}
+        }
+        @keyframes fadeOutBg {
+            0% { background: rgba(0,0,0,0.2); backdrop-filter: blur(4px); }
+            100% { background: rgba(0,0,0,0); backdrop-filter: blur(0); visibility: hidden; }
+        }
+
+        /* responsif */
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .feature-card { width: 100%; max-width: 300px; }
+            .add-form { flex-direction: column; }
+            .item-content { flex-direction: column; align-items: flex-start; width: 100%; }
+            .delete-btn { align-self: flex-end; }
+        }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body class="light">
+    <div class="app-container">
+        <div class="header">
+            <div class="title">
+                <h1>✨ Aether Organizer</h1>
+                <div class="designer">Design by : Deshbanaaa</div>
+            </div>
+            <div class="theme-buttons">
+                <button class="theme-btn" id="lightThemeBtn" aria-label="Tema Terang">☀️</button>
+                <button class="theme-btn" id="darkThemeBtn" aria-label="Tema Gelap">🌙</button>
+            </div>
+        </div>
+
+        <!-- Menu utama (3 kotak) -->
+        <div id="mainMenu">
+            <div class="menu-cards">
+                <div class="feature-card" data-view="tasks">
+                    <div class="feature-icon">📋</div>
+                    <h3>✓ Tugas Harian</h3>
+                    <p>Kelola checklist tugasmu</p>
+                </div>
+                <div class="feature-card" data-view="dates">
+                    <div class="feature-icon">📅</div>
+                    <h3>Keep Pada Tanggal</h3>
+                    <p>Pengingat event spesial</p>
+                </div>
+                <div class="feature-card" data-view="school">
+                    <div class="feature-icon">📚</div>
+                    <h3>Keep Tugas Sekolah</h3>
+                    <p>PR & materi pelajaran</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tempat konten dinamis (Tasks / Dates / School) akan dirender di sini -->
+        <div id="dynamicView"></div>
+    </div>
+
+    <script>
+        // ----- STORAGE KEYS -----
+        const STORAGE = {
+            TASKS: 'aesthetic_tasks',
+            DATES: 'aesthetic_dates',
+            SCHOOL: 'aesthetic_school',
+            THEME: 'aesthetic_theme'
+        };
+
+        // Data default contoh
+        const defaultTasks = [
+            { id: 't1', text: 'Membersihkan lantai', completed: true },
+            { id: 't2', text: 'Mengepel lantai', completed: false }
+        ];
+        const defaultDates = [
+            { id: 'd1', date: '2026-04-09', description: 'Ulangtahun' },
+            { id: 'd2', date: '2026-10-20', description: 'Hari Gembira' }
+        ];
+        const defaultSchool = [
+            { id: 's1', subject: 'Matematika', task: 'halaman 76' },
+            { id: 's2', subject: 'Bahasa Indonesia', task: 'tulis nama² hewan mamalia yang kamu tau' }
+        ];
+
+        // Helper load/save
+        function loadData(key, defaultData) {
+            const stored = localStorage.getItem(key);
+            if (stored) return JSON.parse(stored);
+            // simpan default jika belum ada
+            localStorage.setItem(key, JSON.stringify(defaultData));
+            return defaultData;
+        }
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // State aplikasi
+        let currentView = null; // 'tasks', 'dates', 'school', null = menu
+
+        // Referensi DOM
+        const mainMenuDiv = document.getElementById('mainMenu');
+        const dynamicView = document.getElementById('dynamicView');
+
+        // ========== RENDER FUNCTIONS UNTUK SETIAP VIEW ==========
+        function renderTasksView() {
+            let tasks = loadData(STORAGE.TASKS, defaultTasks);
+            const formHtml = `
+                <div class="detail-panel">
+                    <div class="panel-header">
+                        <h2>📌 Daftar Tugas</h2>
+                        <button class="back-btn" id="backToMenuBtn">← Kembali ke Menu</button>
+                    </div>
+                    <div class="add-form">
+                        <input type="text" id="newTaskInput" placeholder="Tugas baru... contoh: Baca buku" autocomplete="off">
+                        <button id="addTaskBtn">+ Tambah</button>
+                    </div>
+                    <div id="tasksListContainer"></div>
+                </div>
+            `;
+            dynamicView.innerHTML = formHtml;
+            const container = document.getElementById('tasksListContainer');
+            
+            function renderList() {
+                tasks = loadData(STORAGE.TASKS, defaultTasks);
+                if (!tasks.length) {
+                    container.innerHTML = '<div class="empty-message">✨ Belum ada tugas. Tambahkan sekarang!</div>';
+                    return;
+                }
+                container.innerHTML = tasks.map(task => `
+                    <div class="list-item" data-id="${task.id}">
+                        <div class="item-content">
+                            <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} data-id="${task.id}">
+                            <span class="task-text ${task.completed ? 'completed' : ''}">${escapeHtml(task.text)}</span>
+                        </div>
+                        <button class="delete-btn" data-id="${task.id}" data-type="task">🗑️</button>
+                    </div>
+                `).join('');
+                // attach checkbox event
+                document.querySelectorAll('.task-checkbox').forEach(cb => {
+                    cb.addEventListener('change', (e) => {
+                        const id = cb.dataset.id;
+                        let updatedTasks = loadData(STORAGE.TASKS, defaultTasks);
+                        const taskItem = updatedTasks.find(t => t.id === id);
+                        if (taskItem) {
+                            taskItem.completed = cb.checked;
+                            saveData(STORAGE.TASKS, updatedTasks);
+                            renderTasksView(); // refresh biar strikethrough sinkron
+                        }
+                    });
+                });
+                // delete event
+                document.querySelectorAll('.delete-btn[data-type="task"]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = btn.dataset.id;
+                        let current = loadData(STORAGE.TASKS, defaultTasks);
+                        current = current.filter(t => t.id !== id);
+                        saveData(STORAGE.TASKS, current);
+                        renderTasksView();
+                    });
+                });
+            }
+            renderList();
+
+            // Tambah tugas
+            document.getElementById('addTaskBtn').addEventListener('click', () => {
+                const input = document.getElementById('newTaskInput');
+                const text = input.value.trim();
+                if (text === "") return;
+                let current = loadData(STORAGE.TASKS, defaultTasks);
+                const newId = 'task_' + Date.now() + '_' + Math.random().toString(36);
+                current.push({ id: newId, text: text, completed: false });
+                saveData(STORAGE.TASKS, current);
+                input.value = '';
+                renderTasksView();
+            });
+            document.getElementById('backToMenuBtn').addEventListener('click', () => {
+                currentView = null;
+                showMainMenu();
+            });
+        }
+
+        function renderDatesView() {
+            let dates = loadData(STORAGE.DATES, defaultDates);
+            const formHtml = `
+                <div class="detail-panel">
+                    <div class="panel-header">
+                        <h2>📅 Keep Pada Tanggal</h2>
+                        <button class="back-btn" id="backToMenuBtn">← Kembali ke Menu</button>
+                    </div>
+                    <div class="add-form">
+                        <input type="date" id="datePicker" value="${new Date().toISOString().slice(0,10)}">
+                        <input type="text" id="eventDesc" placeholder="Nama acara (Ulangtahun, dll)">
+                        <button id="addDateBtn">+ Simpan Tanggal</button>
+                    </div>
+                    <div id="datesListContainer"></div>
+                </div>
+            `;
+            dynamicView.innerHTML = formHtml;
+            const container = document.getElementById('datesListContainer');
+            
+            function formatDate(dateStr) {
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return dateStr;
+                return d.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            function renderList() {
+                dates = loadData(STORAGE.DATES, defaultDates);
+                if (!dates.length) {
+                    container.innerHTML = '<div class="empty-message">📭 Belum ada agenda. Tambahkan event!</div>';
+                    return;
+                }
+                // sort by date
+                const sorted = [...dates].sort((a,b) => new Date(a.date) - new Date(b.date));
+                container.innerHTML = sorted.map(item => `
+                    <div class="list-item" data-id="${item.id}">
+                        <div class="item-content">
+                            <span class="date-badge">${formatDate(item.date)}</span>
+                            <span class="task-text">${escapeHtml(item.description)}</span>
+                        </div>
+                        <button class="delete-btn" data-id="${item.id}" data-type="date">🗑️</button>
+                    </div>
+                `).join('');
+                document.querySelectorAll('.delete-btn[data-type="date"]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = btn.dataset.id;
+                        let current = loadData(STORAGE.DATES, defaultDates);
+                        current = current.filter(d => d.id !== id);
+                        saveData(STORAGE.DATES, current);
+                        renderDatesView();
+                    });
+                });
+            }
+            renderList();
+
+            document.getElementById('addDateBtn').addEventListener('click', () => {
+                const dateVal = document.getElementById('datePicker').value;
+                const desc = document.getElementById('eventDesc').value.trim();
+                if (!dateVal || desc === "") return;
+                let current = loadData(STORAGE.DATES, defaultDates);
+                const newId = 'date_' + Date.now() + '_' + Math.random().toString(36);
+                current.push({ id: newId, date: dateVal, description: desc });
+                saveData(STORAGE.DATES, current);
+                document.getElementById('eventDesc').value = '';
+                renderDatesView();
+            });
+            document.getElementById('backToMenuBtn').addEventListener('click', () => {
+                currentView = null;
+                showMainMenu();
+            });
+        }
+
+        function renderSchoolView() {
+            let schoolTasks = loadData(STORAGE.SCHOOL, defaultSchool);
+            const formHtml = `
+                <div class="detail-panel">
+                    <div class="panel-header">
+                        <h2>📖 Keep Tugas Sekolah</h2>
+                        <button class="back-btn" id="backToMenuBtn">← Kembali ke Menu</button>
+                    </div>
+                    <div class="add-form">
+                        <input type="text" id="subjectInput" placeholder="Mata Pelajaran (contoh: Fisika)" autocomplete="off">
+                        <input type="text" id="taskInput" placeholder="Deskripsi tugas (halaman 12, dll)">
+                        <button id="addSchoolBtn">+ Tambah</button>
+                    </div>
+                    <div id="schoolListContainer"></div>
+                </div>
+            `;
+            dynamicView.innerHTML = formHtml;
+            const container = document.getElementById('schoolListContainer');
+            
+            function renderList() {
+                schoolTasks = loadData(STORAGE.SCHOOL, defaultSchool);
+                if (!schoolTasks.length) {
+                    container.innerHTML = '<div class="empty-message">📚 Tidak ada tugas sekolah. Tambahkan PR!</div>';
+                    return;
+                }
+                container.innerHTML = schoolTasks.map(item => `
+                    <div class="list-item" data-id="${item.id}">
+                        <div class="item-content">
+                            <span class="subject-badge">${escapeHtml(item.subject)}</span>
+                            <span class="task-text">${escapeHtml(item.task)}</span>
+                        </div>
+                        <button class="delete-btn" data-id="${item.id}" data-type="school">🗑️</button>
+                    </div>
+                `).join('');
+                document.querySelectorAll('.delete-btn[data-type="school"]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = btn.dataset.id;
+                        let current = loadData(STORAGE.SCHOOL, defaultSchool);
+                        current = current.filter(s => s.id !== id);
+                        saveData(STORAGE.SCHOOL, current);
+                        renderSchoolView();
+                    });
+                });
+            }
+            renderList();
+
+            document.getElementById('addSchoolBtn').addEventListener('click', () => {
+                const subject = document.getElementById('subjectInput').value.trim();
+                const taskDesc = document.getElementById('taskInput').value.trim();
+                if (subject === "" || taskDesc === "") return;
+                let current = loadData(STORAGE.SCHOOL, defaultSchool);
+                const newId = 'school_' + Date.now() + '_' + Math.random().toString(36);
+                current.push({ id: newId, subject: subject, task: taskDesc });
+                saveData(STORAGE.SCHOOL, current);
+                document.getElementById('subjectInput').value = '';
+                document.getElementById('taskInput').value = '';
+                renderSchoolView();
+            });
+            document.getElementById('backToMenuBtn').addEventListener('click', () => {
+                currentView = null;
+                showMainMenu();
+            });
+        }
+
+        // Helper escape HTML
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+                return c;
+            });
+        }
+
+        // Tampilkan menu utama
+        function showMainMenu() {
+            mainMenuDiv.style.display = 'block';
+            dynamicView.innerHTML = '';
+            currentView = null;
+        }
+
+        // event listener kartu menu
+        function attachMenuEvents() {
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.removeEventListener('click', menuHandler);
+                card.addEventListener('click', menuHandler);
+            });
+        }
+        function menuHandler(e) {
+            const view = this.dataset.view;
+            if (view === 'tasks') {
+                currentView = 'tasks';
+                mainMenuDiv.style.display = 'none';
+                renderTasksView();
+            } else if (view === 'dates') {
+                currentView = 'dates';
+                mainMenuDiv.style.display = 'none';
+                renderDatesView();
+            } else if (view === 'school') {
+                currentView = 'school';
+                mainMenuDiv.style.display = 'none';
+                renderSchoolView();
+            }
+        }
+
+        // ========== ANIMASI & TEMA DENGAN MATAHARI / BULAN SABIT ==========
+        let isAnimating = false;
+        function triggerThemeAnimation(targetTheme) {
+            if (isAnimating) return;
+            const currentTheme = document.body.classList.contains('dark') ? 'dark' : 'light';
+            if (currentTheme === targetTheme) return; // sudah sama, skip animasi
+            isAnimating = true;
+            const overlay = document.createElement('div');
+            overlay.className = 'theme-overlay';
+            const animElement = document.createElement('div');
+            if (targetTheme === 'light') {
+                animElement.className = 'sun-animation';
+                animElement.textContent = '☀️';
+            } else {
+                animElement.className = 'moon-animation';
+                animElement.textContent = '🌙';
+            }
+            overlay.appendChild(animElement);
+            document.body.appendChild(overlay);
+            // setelah animasi selesai, ganti tema
+            const onAnimEnd = () => {
+                setTheme(targetTheme);
+                overlay.remove();
+                isAnimating = false;
+            };
+            animElement.addEventListener('animationend', onAnimEnd, { once: true });
+            // fallback jika animationend gagal
+            setTimeout(() => {
+                if (isAnimating) {
+                    setTheme(targetTheme);
+                    overlay.remove();
+                    isAnimating = false;
+                }
+            }, 800);
+        }
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.remove('light');
+                document.body.classList.add('dark');
+                localStorage.setItem(STORAGE.THEME, 'dark');
+            } else {
+                document.body.classList.remove('dark');
+                document.body.classList.add('light');
+                localStorage.setItem(STORAGE.THEME, 'light');
+            }
+        }
+
+        function loadSavedTheme() {
+            const saved = localStorage.getItem(STORAGE.THEME);
+            if (saved === 'dark') {
+                document.body.classList.remove('light');
+                document.body.classList.add('dark');
+            } else {
+                document.body.classList.remove('dark');
+                document.body.classList.add('light');
+            }
+        }
+
+        // Inisialisasi data jika benar-benar kosong (per perangkat)
+        function initDataIfNeeded() {
+            if (!localStorage.getItem(STORAGE.TASKS)) localStorage.setItem(STORAGE.TASKS, JSON.stringify(defaultTasks));
+            if (!localStorage.getItem(STORAGE.DATES)) localStorage.setItem(STORAGE.DATES, JSON.stringify(defaultDates));
+            if (!localStorage.getItem(STORAGE.SCHOOL)) localStorage.setItem(STORAGE.SCHOOL, JSON.stringify(defaultSchool));
+        }
+
+        // event tema
+        function bindThemeButtons() {
+            const lightBtn = document.getElementById('lightThemeBtn');
+            const darkBtn = document.getElementById('darkThemeBtn');
+            lightBtn.addEventListener('click', () => triggerThemeAnimation('light'));
+            darkBtn.addEventListener('click', () => triggerThemeAnimation('dark'));
+        }
+
+        // Re-attach menu setiap kali menu muncul kembali (karena DOM bisa direset)
+        function observeMenu() {
+            const observer = new MutationObserver(() => {
+                if (mainMenuDiv.style.display !== 'none') {
+                    attachMenuEvents();
+                }
+            });
+            observer.observe(mainMenuDiv, { attributes: true, attributeFilter: ['style'] });
+            attachMenuEvents();
+        }
+
+        // Jalankan semua
+        function init() {
+            loadSavedTheme();
+            initDataIfNeeded();
+            bindThemeButtons();
+            showMainMenu();
+            observeMenu();
+        }
+        init();
+    </script>
+</body>
+</html>
